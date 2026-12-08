@@ -18,4 +18,4 @@ windows:
   - zenoh_router:
       layout: tiled
       panes:
-        - export ZENOH_ROUTER_CONFIG_URI=./zenoh_router.json5 && if [ "$RMW_IMPLEMENTATION" = "rmw_zenoh_cpp" ]; then ros2 run rmw_zenoh_cpp rmw_zenohd; else echo "RMW_IMPLEMENTATION=$RMW_IMPLEMENTATION, the zenoh router is not needed"; fi
+        - if [ "$RMW_IMPLEMENTATION" = "rmw_zenoh_cpp" ]; then export ZENOH_ROUTER_CONFIG_URI=./zenoh_router.json5; ros2 run rmw_zenoh_cpp rmw_zenohd; else echo "RMW_IMPLEMENTATION=$RMW_IMPLEMENTATION, the zenoh router is not needed"; fi
