@@ -9,16 +9,16 @@ windows:
   - lzd81:
       layout: 6102,174x53,0,0[174x38,0,0,0,174x14,0,39,5]
       panes:
-        - export DOCKER_HOST=tcp://uav81:2375 && lazydocker
-        - export UAV_NAME=uav81; ros2 run mrs_uav_status status.sh
+        - export DOCKER_HOST=tcp://$UAV_NAME:2375 && lazydocker
+        - export UAV_NAME=$UAV_NAME; ros2 run mrs_uav_status status.sh
   - compose:
       layout: tiled
       panes:
-        - export DOCKER_HOST=tcp://uav81:2375 && cd uav81 && ./up.sh
+        - export DOCKER_HOST=tcp://$UAV_NAME:2375 && cd $UAV_NAME && ./up.sh
   - workspace:
       layout: tiled
       panes:
-        - export DOCKER_HOST=tcp://uav81:2375 && cd ./colcon_workspace_builder
+        - export DOCKER_HOST=tcp://$UAV_NAME:2375 && cd ./colcon_workspace_builder
   - ssh:
       layout: tiled
       panes:
@@ -26,7 +26,7 @@ windows:
   - rviz:
       layout: tiled
       panes:
-        - export DOCKER_HOST=tcp://uav81:2375 && ros2 run rviz2 rviz2 -d ./config.rviz
+        - export DOCKER_HOST=tcp://$UAV_NAME:2375 && ros2 run rviz2 rviz2 -d ./config.rviz
   - zenoh_router:
       layout: tiled
       panes:
