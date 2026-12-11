@@ -30,7 +30,7 @@ services:
       - shared_data:/etc/docker/shared_data
     env_file:
       - ./stack.env
-    command: bash -c "export ZENOH_ROUTER_CONFIG_URI=/opt/ros/jazzy/share/mrs_uav_deployment/config/zenoh/uav_router.json5; ros2 run rmw_zenoh_cpp rmw_zenohd"
+    command: bash -c "if [[ $$RMW_IMPLEMENTATION == rmw_zenoh_cpp ]]; then export ZENOH_ROUTER_CONFIG_URI=/opt/ros/jazzy/share/mrs_uav_deployment/config/zenoh/uav_router.json5; ros2 run rmw_zenoh_cpp rmw_zenohd; else echo RMW_IMPLEMENTATION=$$RMW_IMPLEMENTATION, the zenoh router is not needed; fi"
 
   camera_front:
     image: ctumrs/libcamera_ros_driver:${MRS_UAV_SYSTEM_VERSION}
