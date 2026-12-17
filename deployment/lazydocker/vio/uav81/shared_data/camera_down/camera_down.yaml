@@ -1,4 +1,4 @@
-libcamera_ros_driver:
+libcamera_driver:
 
   camera_name: "/base/axi/pcie@1000120000/rp1/i2c@80000/ov9281@60"
   camera_id: 0
