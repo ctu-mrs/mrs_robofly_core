@@ -33,7 +33,7 @@ services:
     command: bash -c "if [[ $$RMW_IMPLEMENTATION == rmw_zenoh_cpp ]]; then export ZENOH_ROUTER_CONFIG_URI=/opt/ros/jazzy/share/mrs_uav_deployment/config/zenoh/uav_router.json5; ros2 run rmw_zenoh_cpp rmw_zenohd; else echo RMW_IMPLEMENTATION=$$RMW_IMPLEMENTATION, the zenoh router is not needed; fi"
 
   camera_front:
-    image: ctumrs/libcamera_ros_driver:${MRS_UAV_SYSTEM_VERSION}
+    image: ctumrs/mrs_uav_system:${MRS_UAV_SYSTEM_VERSION}
     network_mode: host
     volumes:
       - /dev/:/dev/
@@ -41,10 +41,10 @@ services:
     privileged: true
     env_file:
       - ./stack.env
-    command: bash -c "ros2 launch libcamera_ros_driver camera.launch.py custom_config:=/etc/docker/shared_data/config/front/camera_front.yaml camera_name:=front calib_url:=file:///etc/docker/shared_data/config/front/roscalib.yaml"
+    command: bash -c "ros2 launch mrs_libcamera_driver camera.launch.py custom_config:=/etc/docker/shared_data/config/front/camera_front.yaml camera_name:=front calib_url:=file:///etc/docker/shared_data/config/front/roscalib.yaml"
 
   camera_down:
-    image: ctumrs/libcamera_ros_driver:${MRS_UAV_SYSTEM_VERSION}
+    image: ctumrs/mrs_uav_system:${MRS_UAV_SYSTEM_VERSION}
     network_mode: host
     volumes:
       - /dev/:/dev/
@@ -52,4 +52,4 @@ services:
     privileged: true
     env_file:
       - ./stack.env
-    command: bash -c "ros2 launch libcamera_ros_driver camera.launch.py custom_config:=/etc/docker/shared_data/config/down/camera_down.yaml camera_name:=down calib_url:=file:///etc/docker/shared_data/config/down/roscalib.yaml"
+    command: bash -c "ros2 launch mrs_libcamera_driver camera.launch.py custom_config:=/etc/docker/shared_data/config/down/camera_down.yaml camera_name:=down calib_url:=file:///etc/docker/shared_data/config/down/roscalib.yaml"

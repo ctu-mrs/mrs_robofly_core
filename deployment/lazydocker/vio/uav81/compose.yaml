@@ -45,7 +45,7 @@ services:
     command: bash -c "ros2 launch mrs_icm_imu_driver imu.launch.py custom_config:=/etc/docker/shared_data/imu.yaml"
 
   # camera_front:
-  #   image: ctumrs/libcamera_ros_driver:${MRS_UAV_SYSTEM_VERSION}
+  #   image: ctumrs/mrs_uav_system:${MRS_UAV_SYSTEM_VERSION}
   #   network_mode: host
   #   volumes:
   #     - /dev/:/dev/
@@ -53,10 +53,10 @@ services:
   #   privileged: true
   #   env_file:
   #     - ./stack.env
-  #   command: bash -c "ros2 launch libcamera_ros_driver camera.launch.py custom_config:=/etc/docker/shared_data/camera_front/camera_front.yaml camera_name:=front calib_url:=file:///etc/docker/shared_data/config/camera_front/roscalib.yaml"
+  #   command: bash -c "ros2 launch mrs_libcamera_driver camera.launch.py custom_config:=/etc/docker/shared_data/camera_front/camera_front.yaml camera_name:=front calib_url:=file:///etc/docker/shared_data/config/camera_front/roscalib.yaml"
 
   camera_down:
-    image: ctumrs/libcamera_ros_driver:${MRS_UAV_SYSTEM_VERSION}
+    image: ctumrs/mrs_uav_system:${MRS_UAV_SYSTEM_VERSION}
     network_mode: host
     volumes:
       - /dev/:/dev/
@@ -64,7 +64,7 @@ services:
     privileged: true
     env_file:
       - ./stack.env
-    command: bash -c "ros2 launch libcamera_ros_driver camera.launch.py custom_config:=/etc/docker/shared_data/camera_down/camera_down.yaml camera_name:=down calib_url:=file:///etc/docker/shared_data/config/camera_down/roscalib.yaml"
+    command: bash -c "ros2 launch mrs_libcamera_driver camera.launch.py custom_config:=/etc/docker/shared_data/camera_down/camera_down.yaml camera_name:=down calib_url:=file:///etc/docker/shared_data/config/camera_down/roscalib.yaml"
 
   # starts the open_vins visual inertial odometry
   open_vins:
